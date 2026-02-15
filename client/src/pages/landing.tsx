@@ -82,14 +82,14 @@ export default function LandingPage() {
             </div>
             
             {/* Floating stats card */}
-            <div className="absolute -bottom-6 -left-6 bg-card p-4 rounded-xl shadow-xl border border-border animate-bounce-slow">
+            <div className="absolute -bottom-6 -left-6 bg-card p-4 rounded-xl shadow-xl border border-border">
               <div className="flex items-center gap-3">
                 <div className="bg-primary/10 p-2 rounded-lg text-primary">
                   <CalendarDays className="h-6 w-6" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Fields Available</p>
-                  <p className="text-xl font-bold">24 Locations</p>
+                  <p className="text-sm font-medium text-muted-foreground">ملاعب متاحة</p>
+                  <p className="text-xl font-bold">24 موقع</p>
                 </div>
               </div>
             </div>

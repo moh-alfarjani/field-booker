@@ -138,14 +138,17 @@ async function seedDatabase() {
     console.log("Seeding database...");
     
     // Create Admin
-    await storage.createUser({
-      username: "admin",
-      password: "password123", // Plain text for demo
-      name: "System Admin",
-      email: "admin@fieldify.com",
-      role: "admin",
-      phone: "1234567890",
-    });
+    const admin = await storage.getUserByUsername("admin");
+    if (!admin) {
+      await storage.createUser({
+        username: "admin",
+        password: "password123", // Plain text for demo
+        name: "System Admin",
+        email: "admin@fieldify.com",
+        role: "admin",
+        phone: "1234567890",
+      });
+    }
 
     // Create Fields
     await storage.createField({

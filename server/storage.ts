@@ -68,8 +68,8 @@ export class DatabaseStorage implements IStorage {
         eq(bookings.fieldId, booking.fieldId),
         ne(bookings.status, "cancelled"),
         and(
-          lt(bookings.startTime, booking.endTime), // Existing start < New end
-          gt(bookings.endTime, booking.startTime)  // Existing end > New start
+          lte(bookings.startTime, booking.endTime), // Changed to lte/gte for inclusive overlap
+          gte(bookings.endTime, booking.startTime)
         )
       )
     );

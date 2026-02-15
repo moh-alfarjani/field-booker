@@ -81,7 +81,10 @@ export const reviewsRelations = relations(reviews, ({ one }) => ({
 }));
 
 // Schemas
-export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true, walletBalance: true });
+export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true, walletBalance: true }).extend({
+  password: z.string().min(6, "كلمة المرور يجب أن تكون 6 أحرف على الأقل"),
+  username: z.string().min(3, "اسم المستخدم يجب أن يكون 3 أحرف على الأقل"),
+});
 export const insertFieldSchema = createInsertSchema(fields).omit({ id: true });
 export const insertBookingSchema = createInsertSchema(bookings).omit({ id: true, createdAt: true, paymentStatus: true });
 export const insertReviewSchema = createInsertSchema(reviews).omit({ id: true, createdAt: true });
