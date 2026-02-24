@@ -3,6 +3,7 @@ import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 import { setupAuth } from "./auth";
+import "dotenv/config";
 
 const app = express();
 const httpServer = createServer(app);
@@ -10,6 +11,23 @@ const httpServer = createServer(app);
 declare module "http" {
   interface IncomingMessage {
     rawBody: unknown;
+  }
+}
+
+declare global {
+  namespace Express {
+    interface User {
+      id: number;
+      role: "admin" | "manager" | "staff" | "customer";
+      username: string;
+      name: string;
+      email: string;
+    }
+
+    interface Request {
+      user?: User;
+      isAuthenticated(): this is Request & { user: User };
+    }
   }
 }
 
@@ -52,7 +70,14 @@ app.use((req, res, next) => {
     if (path.startsWith("/api")) {
       let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
       if (capturedJsonResponse) {
-        logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
+        // Redact sensitive fields
+        const sanitizedResponse = { ...capturedJsonResponse };
+        const sensitiveFields = ["password", "token", "secret"];
+        sensitiveFields.forEach(field => {
+          if (field in sanitizedResponse) sanitizedResponse[field] = "[REDACTED]";
+        });
+
+        logLine += ` :: ${JSON.stringify(sanitizedResponse)}`;
       }
 
       log(logLine);
@@ -96,8 +121,7 @@ app.use((req, res, next) => {
   httpServer.listen(
     {
       port,
-      host: "0.0.0.0",
-      reusePort: true,
+      host: "127.0.0.1",
     },
     () => {
       log(`serving on port ${port}`);

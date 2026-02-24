@@ -18,7 +18,15 @@ export function useCreateBooking() {
   const { toast } = useToast();
 
   return useMutation({
-    mutationFn: async (booking: { fieldId: number; startTime: string; endTime: string }) => {
+    mutationFn: async (booking: {
+      fieldId: number;
+      startTime: string;
+      endTime: string;
+      promoCode?: string;
+      isOpenToJoin?: boolean;
+      maxPlayers?: number;
+      paymentMethod?: "wallet" | "cash";
+    }) => {
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

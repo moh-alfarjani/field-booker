@@ -19,8 +19,8 @@ export function FieldCard({ field, onBook, isAdmin = false }: FieldCardProps) {
       {/* Image Header */}
       <div className="relative h-48 overflow-hidden">
         {/* Descriptive alt for Unsplash fallback */}
-        <img 
-          src={imageUrl} 
+        <img
+          src={imageUrl}
           alt={`${field.name} soccer field`}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
@@ -60,10 +60,10 @@ export function FieldCard({ field, onBook, isAdmin = false }: FieldCardProps) {
             <Users className="w-3 h-3 mr-1" />
             {field.type}
           </Badge>
-          {field.features && Object.keys(field.features as object).slice(0, 2).map((feature, i) => (
-             <Badge key={i} variant="outline" className="text-xs font-normal bg-muted/50 capitalize">
-               {feature}
-             </Badge>
+          {!!field.features && Object.keys(field.features as Record<string, any>).slice(0, 2).map((feature, i) => (
+            <Badge key={i} variant="outline" className="text-xs font-normal bg-muted/50 capitalize">
+              {feature}
+            </Badge>
           ))}
         </div>
         <p className="text-sm text-muted-foreground line-clamp-2">
@@ -72,8 +72,8 @@ export function FieldCard({ field, onBook, isAdmin = false }: FieldCardProps) {
       </CardContent>
 
       <CardFooter className="p-5 pt-0">
-        <Button 
-          className="w-full font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/30" 
+        <Button
+          className="w-full font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/30"
           onClick={() => onBook?.(field)}
           disabled={field.isMaintenance === true}
         >

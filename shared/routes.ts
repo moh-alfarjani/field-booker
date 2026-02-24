@@ -78,6 +78,24 @@ export const api = {
         400: errorSchemas.validation,
       },
     },
+    update: {
+      method: 'PATCH' as const,
+      path: '/api/fields/:id' as const,
+      input: insertFieldSchema.partial(),
+      responses: {
+        200: z.custom<typeof fields.$inferSelect>(),
+        400: errorSchemas.validation,
+        404: errorSchemas.notFound,
+      },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/fields/:id' as const,
+      responses: {
+        200: z.void(),
+        404: errorSchemas.notFound,
+      },
+    },
   },
   bookings: {
     create: {
@@ -87,6 +105,9 @@ export const api = {
         fieldId: z.number(),
         startTime: z.string().datetime(), // Expect ISO strings
         endTime: z.string().datetime(),
+        promoCode: z.string().optional(),
+        isOpenToJoin: z.boolean().optional(),
+        maxPlayers: z.number().optional(),
       }),
       responses: {
         201: z.custom<typeof bookings.$inferSelect>(),

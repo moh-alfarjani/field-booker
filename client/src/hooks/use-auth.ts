@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, type LoginRequest, type AuthResponse } from "@shared/schema"; // Ideally from shared/routes but user provided schema in prompt context for types, assuming shared exports exist
+import { type LoginRequest, type AuthResponse } from "@shared/schema";
+import { api } from "@shared/routes";
 import { useToast } from "@/hooks/use-toast";
 
 // Manual implementation matching the expected API contract since shared/routes isn't fully set up in the context provided
